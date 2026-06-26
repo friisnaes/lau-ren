@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LAUREN — Svanemærket erhvervsrengøring i København og på Sjælland</title>
+<meta name="description" content="LAUREN er Danmarks første Svanemærkede rengøringsfirma. Erhvervsrengøring og ejendomsservice for virksomheder i København og på hele Sjælland — siden 1993." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* Palette — "clean light" */
+    --paper:#F6F5F1;        /* warm chalk, not cream-cliché */
+    --paper-2:#EDEBE4;      /* faint surface shadow */
+    --ink:#14201B;          /* near-black with green undertone */
+    --forest:#1E3A2E;       /* deep anchor — Svane/miljø, restrained */
+    --forest-2:#2C5240;
+    --sage:#8FA597;         /* muted accent for hairlines/labels */
+    --mist:rgba(20,32,27,.10);
+    --glass:rgba(255,255,255,.55);
+
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Inter Tight",system-ui,-apple-system,sans-serif;
+
+    --maxw:1240px;
+    --gut:clamp(20px,5vw,72px);
+    --ease:cubic-bezier(.16,.84,.33,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--forest);color:var(--paper)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:.72rem;font-weight:500;
+    letter-spacing:.22em;text-transform:uppercase;
+    color:var(--forest-2);
+    display:inline-flex;align-items:center;gap:.7em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--sage)}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    transition:background .5s var(--ease),backdrop-filter .5s,border-color .5s;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(246,245,241,.82);
+    backdrop-filter:blur(18px) saturate(1.4);
+    border-bottom:1px solid var(--mist);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .brand{font-family:var(--serif);font-size:1.5rem;font-weight:500;letter-spacing:.18em;color:var(--ink)}
+  .brand b{font-weight:500}
+  .nav-links{display:flex;gap:2.4rem;align-items:center}
+  .nav-links a{font-size:.84rem;letter-spacing:.04em;color:var(--ink);opacity:.75;transition:opacity .3s,color .3s;position:relative}
+  .nav-links a:hover{opacity:1}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--forest);transition:width .35s var(--ease)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{
+    font-size:.82rem;letter-spacing:.04em;
+    padding:.7em 1.5em;border:1px solid var(--ink);border-radius:100px;
+    transition:all .4s var(--ease);opacity:1!important;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--paper)}
+  .nav-cta::after{display:none}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0;padding:8px}
+  .burger span{width:24px;height:1.5px;background:var(--ink);transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vh,90px);overflow:hidden}
+  /* the "clean surface" — a slow ambient light sweep across paper */
+  .hero-light{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 78% 12%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 42%),
+      radial-gradient(90% 70% at 10% 96%, rgba(30,58,46,.07) 0%, rgba(30,58,46,0) 50%);
+  }
+  .hero-sweep{
+    position:absolute;top:-40%;left:-30%;width:80%;height:180%;z-index:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.65) 48%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.65) 52%,transparent 100%);
+    filter:blur(40px);
+    animation:sweep 11s var(--ease) infinite;
+    opacity:.55;mix-blend-mode:overlay;
+  }
+  @keyframes sweep{0%{transform:translateX(-30%) rotate(8deg)}50%{transform:translateX(160%) rotate(8deg)}100%{transform:translateX(160%) rotate(8deg)}}
+
+  .hero-meta{position:absolute;top:120px;right:var(--gut);text-align:right;z-index:2}
+  .hero-meta .eyebrow::before{display:none}
+  .hero-meta .eyebrow{color:var(--ink);opacity:.55}
+
+  .hero-inner{position:relative;z-index:2;width:100%}
+  .hero h1{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(3.2rem,11vw,10.5rem);
+    line-height:.92;letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .hero h1 .em{font-style:italic;font-weight:400}
+  .hero h1 .light{color:var(--forest)}
+  .hero-sub{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem;
+    margin-top:clamp(28px,5vh,56px);
+    border-top:1px solid var(--mist);padding-top:24px;
+  }
+  .hero-sub p{max-width:34ch;font-size:1.02rem;color:var(--ink);opacity:.78;line-height:1.55}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    font-size:.86rem;letter-spacing:.04em;
+    padding:.95em 1.8em;border-radius:100px;
+    transition:all .4s var(--ease);white-space:nowrap;cursor:pointer;border:1px solid var(--ink);
+  }
+  .btn-solid{background:var(--ink);color:var(--paper)}
+  .btn-solid:hover{background:var(--forest);border-color:var(--forest);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+
+  /* ---------- MARQUEE strip ---------- */
+  .strip{border-top:1px solid var(--mist);border-bottom:1px solid var(--mist);overflow:hidden;background:var(--paper-2)}
+  .marquee{display:flex;gap:4rem;padding:18px 0;white-space:nowrap;animation:scroll 38s linear infinite;width:max-content}
+  .marquee span{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--forest);opacity:.8;display:inline-flex;align-items:center;gap:4rem}
+  .marquee span::after{content:"·";color:var(--sage);font-style:normal}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative}
+  .pad{padding:clamp(80px,12vh,150px) 0}
+  .section-head{display:flex;flex-direction:column;gap:18px;max-width:760px;margin-bottom:clamp(48px,7vh,80px)}
+  .section-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,5vw,3.6rem);line-height:1.04;letter-spacing:-.01em}
+  .section-head h2 em{font-style:italic;color:var(--forest)}
+
+  /* Numbers / proof */
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--mist)}
+  .proof .cell{padding:clamp(40px,6vh,70px) 0;padding-right:30px;border-right:1px solid var(--mist)}
+  .proof .cell:last-child{border-right:0}
+  .proof .num{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,7vw,5.2rem);line-height:1;color:var(--forest)}
+  .proof .num small{font-size:.4em;vertical-align:super;color:var(--sage)}
+  .proof .lab{margin-top:14px;font-size:.92rem;color:var(--ink);opacity:.7;max-width:24ch}
+
+  /* Standard explainer — the Svane definition */
+  .define{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start}
+  .define-body p{font-size:1.06rem;line-height:1.65;color:var(--ink);opacity:.85;margin-bottom:1.3em;max-width:50ch}
+  .ledger{list-style:none;border-top:1px solid var(--mist)}
+  .ledger li{
+    display:flex;gap:1.2rem;align-items:baseline;
+    padding:18px 0;border-bottom:1px solid var(--mist);
+    font-size:1rem;color:var(--ink);
+    transition:padding-left .4s var(--ease),color .4s;
+  }
+  .ledger li:hover{padding-left:14px;color:var(--forest)}
+  .ledger .ix{font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--sage);min-width:2.2em}
+
+  /* Services */
+  .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--mist);border:1px solid var(--mist)}
+  .svc-card{
+    background:var(--paper);padding:clamp(30px,4vw,52px);
+    min-height:280px;display:flex;flex-direction:column;justify-content:space-between;
+    transition:background .5s var(--ease),color .5s;position:relative;overflow:hidden;
+  }
+  .svc-card .ix{font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--sage);transition:color .5s}
+  .svc-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.08;margin:auto 0 14px;transition:color .5s}
+  .svc-card p{font-size:.95rem;color:var(--ink);opacity:.7;max-width:38ch;transition:color .5s,opacity .5s}
+  .svc-card .go{margin-top:22px;font-size:.82rem;letter-spacing:.05em;display:inline-flex;gap:.6em;align-items:center;opacity:.6;transition:opacity .4s,gap .4s,color .5s}
+  .svc-card:hover{background:var(--forest)}
+  .svc-card:hover h3,.svc-card:hover .ix,.svc-card:hover p,.svc-card:hover .go{color:var(--paper);opacity:1}
+  .svc-card:hover .go{gap:1.1em}
+  .svc-card p.fade{opacity:.7}
+
+  /* Quote / testimonial band */
+  .band{background:var(--forest);color:var(--paper)}
+  .band .eyebrow{color:var(--sage)}
+  .band .eyebrow::before{background:var(--sage)}
+  .quote{font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,4vw,3.1rem);line-height:1.18;letter-spacing:-.01em;max-width:20ch;margin:30px 0 40px}
+  .quote em{font-style:italic;color:var(--sage)}
+  .quote-by{font-size:.9rem;letter-spacing:.04em;opacity:.7}
+  .quote-by b{font-weight:500;opacity:1}
+
+  /* Pricing / value argument */
+  .value{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+  .value-q{font-family:var(--serif);font-weight:300;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.12;letter-spacing:-.01em}
+  .value-q em{font-style:italic;color:var(--forest)}
+  .value p{font-size:1.04rem;line-height:1.65;opacity:.85;margin-bottom:1.2em;max-width:48ch}
+
+  /* Contact */
+  .contact{background:var(--ink);color:var(--paper)}
+  .contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);align-items:start}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5.5vw,4.4rem);line-height:1.02;letter-spacing:-.01em}
+  .contact h2 em{font-style:italic;color:var(--sage)}
+  .contact .lead{margin-top:26px;font-size:1.05rem;line-height:1.6;opacity:.78;max-width:42ch}
+  .ci{margin-top:40px;display:flex;flex-direction:column;gap:4px}
+  .ci a{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2rem);font-weight:300;transition:color .3s,padding-left .4s var(--ease)}
+  .ci a:hover{color:var(--sage);padding-left:8px}
+  .ci .lab{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;opacity:.5;margin-top:18px}
+
+  form{display:flex;flex-direction:column;gap:0}
+  .field{border-bottom:1px solid rgba(246,245,241,.2);padding:18px 0;position:relative}
+  .field input,.field textarea{
+    width:100%;background:transparent;border:0;color:var(--paper);
+    font-family:var(--sans);font-size:1.02rem;padding:6px 0;resize:none;
+  }
+  .field input:focus,.field textarea:focus{outline:none}
+  .field label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.5}
+  .field:focus-within{border-color:var(--sage)}
+  form .btn{margin-top:30px;align-self:flex-start;border-color:var(--paper);background:var(--paper);color:var(--ink)}
+  form .btn:hover{background:var(--sage);border-color:var(--sage);color:var(--ink)}
+  .form-note{font-size:.8rem;opacity:.5;margin-top:18px}
+
+  /* Footer */
+  footer{background:var(--ink);color:var(--paper);border-top:1px solid rgba(246,245,241,.12)}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding:70px 0 40px}
+  .foot .brand{color:var(--paper);margin-bottom:18px}
+  .foot p{font-size:.9rem;opacity:.6;line-height:1.6;max-width:30ch}
+  .foot h4{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;opacity:.5;margin-bottom:18px}
+  .foot ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .foot ul a{font-size:.92rem;opacity:.78;transition:opacity .3s,padding-left .3s}
+  .foot ul a:hover{opacity:1;padding-left:5px}
+  .foot-bot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;padding:24px 0;border-top:1px solid rgba(246,245,241,.12);font-size:.8rem;opacity:.55}
+
+  /* Reveal */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv[data-d="1"]{transition-delay:.08s}
+  .rv[data-d="2"]{transition-delay:.16s}
+  .rv[data-d="3"]{transition-delay:.24s}
+
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .burger{display:flex}
+    .hero-meta{display:none}
+    .proof{grid-template-columns:1fr}
+    .proof .cell{border-right:0;border-bottom:1px solid var(--mist)}
+    .define,.value,.contact .wrap{grid-template-columns:1fr;gap:40px}
+    .svc{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .hero-sub{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:520px){.foot{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .rv{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">LA<b>U</b>REN</a>
+    <nav class="nav-links">
+      <a href="#ydelser">Ydelser</a>
+      <a href="#svane">Svanemærket</a>
+      <a href="#vaerdi">Værdi</a>
+      <a href="#referencer">Referencer</a>
+      <a href="#kontakt" class="nav-cta">Indhent tilbud</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-light"></div>
+  <div class="hero-sweep"></div>
+  <div class="hero-meta">
+    <span class="eyebrow">København &amp; Sjælland · siden 1993</span>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow rv in">Danmarks første svanemærkede rengøringsfirma</span>
+    <h1 class="rv in" data-d="1" style="margin-top:22px">
+      Ren <span class="em light">uden</span><br>spor.
+    </h1>
+    <div class="hero-sub rv in" data-d="2">
+      <p>Bæredygtig erhvervsrengøring og ejendomsservice for virksomheder på Sjælland. Mindre kemi, lavere CO₂ — og et resultat man kun mærker på fraværet af alt det andet.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn btn-solid">Indhent tilbud</a>
+        <a href="#referencer" class="btn btn-ghost">Se referencer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="strip">
+  <div class="marquee">
+    <span>Svanemærket licens</span><span>ISO-niveau kvalitetsledelse</span><span>Overenskomstdækket</span><span>85% miljømærkede midler</span><span>Uddannet personale</span><span>Lav transportbelastning</span>
+    <span>Svanemærket licens</span><span>ISO-niveau kvalitetsledelse</span><span>Overenskomstdækket</span><span>85% miljømærkede midler</span><span>Uddannet personale</span><span>Lav transportbelastning</span>
+  </div>
+</div>
+
+<!-- PROOF -->
+<section class="pad">
+  <div class="wrap">
+    <div class="section-head rv">
+      <span class="eyebrow">Det der bliver hængende</span>
+      <h2>Kunder bliver. <em>Medarbejdere</em> bliver.<br>Det er sjældent i en branche som vores.</h2>
+    </div>
+    <div class="proof">
+      <div class="cell rv" data-d="1">
+        <div class="num">8<small>år</small></div>
+        <div class="lab">gennemsnitlig anciennitet blandt vores kunder</div>
+      </div>
+      <div class="cell rv" data-d="2">
+        <div class="num">5,8<small>år</small></div>
+        <div class="lab">gennemsnitlig anciennitet blandt vores medarbejdere</div>
+      </div>
+      <div class="cell rv" data-d="3">
+        <div class="num">1<small>.</small></div>
+        <div class="lab">det første svanemærkede rengøringsfirma i Danmark for det private erhvervsliv</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SVANE -->
+<section class="pad" id="svane" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="section-head rv">
+      <span class="eyebrow">Svanemærket erhvervsrengøring</span>
+      <h2>Det handler ikke om <em>sæben</em>.<br>Det handler om alt det andet.</h2>
+    </div>
+    <div class="define">
+      <div class="define-body rv">
+        <p>Er svanemærket rengøring blot rengøring med svanemærkede produkter? Nej. Produkterne udgør kun en lille del af de krav, Miljømærkning Danmark stiller til os.</p>
+        <p>Transport, kvalitetsledelse, uddannelse af personale, affaldssortering — det vejer lige så tungt for, at vi kan opretholde vores licens. Og det er hele forskellen.</p>
+      </div>
+      <ul class="ledger rv" data-d="1">
+        <li><span class="ix">01</span>Erhvervsrengøring af højeste kvalitet</li>
+        <li><span class="ix">02</span>Mindst mulig mængde affald, fx plastposer</li>
+        <li><span class="ix">03</span>Ingen midler klassificeret som miljøfarlige</li>
+        <li><span class="ix">04</span>Højest mulig andel miljømærkede midler — ca. 85%</li>
+        <li><span class="ix">05</span>Lav miljøbelastning fra transport</li>
+        <li><span class="ix">06</span>Kvalitetsledelse med Miljømærkning Danmark &amp; Dansk Standard</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="pad" id="ydelser">
+  <div class="wrap">
+    <div class="section-head rv">
+      <span class="eyebrow">Ydelser</span>
+      <h2>Vi sammensætter <em>én pakke</em> til din virksomhed — ikke fire tilbud du selv skal samle.</h2>
+    </div>
+    <div class="svc">
+      <a class="svc-card rv" data-d="1" href="#kontakt">
+        <span class="ix">01</span>
+        <div><h3>Kontorrengøring</h3><p>Daglig drift af kontorer i hele København og på Sjælland — fast team, dokumenteret kvalitetssikring.</p></div>
+        <span class="go">Læs mere →</span>
+      </a>
+      <a class="svc-card rv" data-d="2" href="#kontakt">
+        <span class="ix">02</span>
+        <div><h3>Kvalitetsrengøring</h3><p>Høj standard med dokumenteret kvalitetssikring og uddannet personale — siden 1993.</p></div>
+        <span class="go">Læs mere →</span>
+      </a>
+      <a class="svc-card rv" data-d="1" href="#kontakt">
+        <span class="ix">03</span>
+        <div><h3>Vinduespudsning &amp; trappevask</h3><p>De synlige overflader der afgør førstehåndsindtrykket — indvendigt og udvendigt.</p></div>
+        <span class="go">Læs mere →</span>
+      </a>
+      <a class="svc-card rv" data-d="2" href="#kontakt">
+        <span class="ix">04</span>
+        <div><h3>Rengøring med robotter</h3><p>Automatisering hvor det giver mening — frigør tid og hænder til det der kræver et menneske.</p></div>
+        <span class="go">Læs mere →</span>
+      </a>
+      <a class="svc-card rv" data-d="1" href="#kontakt">
+        <span class="ix">05</span>
+        <div><h3>Ejendomsservice</h3><p>For foreninger og firmaer — pasning og pleje af ejendomme udover selve rengøringen.</p></div>
+        <span class="go">Læs mere →</span>
+      </a>
+      <a class="svc-card rv" data-d="2" href="#kontakt">
+        <span class="ix">06</span>
+        <div><h3>Andre serviceydelser</h3><p>Specialopgaver efter behov — fortæl os hvad I mangler, så bygger vi det ind i aftalen.</p></div>
+        <span class="go">Læs mere →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL BAND -->
+<section class="band pad" id="referencer">
+  <div class="wrap">
+    <span class="eyebrow rv">Referencer</span>
+    <blockquote class="quote rv" data-d="1">
+      Det man lægger mærke til, er <em>fraværet</em> af det man plejer at lægge mærke til.
+    </blockquote>
+    <div class="quote-by rv" data-d="2">Sådan beskriver kunder samarbejdet med LAUREN. &nbsp;·&nbsp; <b>Hør tre af dem fortælle</b></div>
+    <div class="rv" data-d="2" style="margin-top:34px">
+      <a href="https://www.youtube.com/watch?v=Q1wSh_rZaXY" target="_blank" rel="noopener" class="btn btn-ghost" style="border-color:var(--paper);color:var(--paper)">Se referencefilmen →</a>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="pad" id="vaerdi">
+  <div class="wrap value">
+    <div class="rv">
+      <span class="eyebrow" style="margin-bottom:22px;display:inline-flex">Pris</span>
+      <p class="value-q">Er det <em>dyrere</em> at få udført svanemærket rengøring?</p>
+    </div>
+    <div class="rv" data-d="1">
+      <p>Nej. Vores besparelser på brændstof, kemi og effektivisering af arbejdsgange kommer kunderne til gode. Vi har blandt andet indført et tidsregistreringssystem, der tilgodeser dem.</p>
+      <p>Det har ikke gjort os populære i branchen. Til gengæld blandt vores kunder. Du sparer på kemikalier, på CO₂ — og hos os endda den tid, der bruges på selve rengøringen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact pad" id="kontakt">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" style="color:var(--sage);margin-bottom:24px;display:inline-flex">Kontakt</span>
+      <h2>Få et <em>uforpligtende</em> tilbud på erhvervsrengøring.</h2>
+      <p class="lead">Skal et svanemærket rengøringsfirma gøre jeres kontor rent — eller har du spørgsmål til ydelser og priser? Vi svarer inden for 48 timer.</p>
+      <div class="ci">
+        <span class="lab">Ring direkte</span>
+        <a href="tel:+4570207026">70 20 70 26</a>
+        <span class="lab">Skriv til os</span>
+        <a href="mailto:info@lau-ren.dk">info@lau-ren.dk</a>
+      </div>
+    </div>
+    <form class="rv" data-d="1" onsubmit="event.preventDefault();this.querySelector('.btn').textContent='Tak — vi vender tilbage';">
+      <div class="field"><label>Navn</label><input type="text" required placeholder="Dit navn" /></div>
+      <div class="field"><label>Virksomhed</label><input type="text" placeholder="Virksomhedens navn" /></div>
+      <div class="field"><label>E-mail</label><input type="email" required placeholder="dig@firma.dk" /></div>
+      <div class="field"><label>Hvad har I brug for?</label><textarea rows="3" placeholder="Kort om opgaven"></textarea></div>
+      <button type="submit" class="btn">Send forespørgsel →</button>
+      <p class="form-note">Felter markeret med navn og e-mail er påkrævede. Vi besvarer henvendelser inden for 48 timer.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="brand">LA<b>U</b>REN</div>
+      <p>LAUREN Erhvervsrengøring A/S — det første svanemærkede rengøringsfirma i Danmark for det private erhvervsliv. Siden 1993.</p>
+    </div>
+    <div>
+      <h4>Ydelser</h4>
+      <ul>
+        <li><a href="#ydelser">Kontorrengøring</a></li>
+        <li><a href="#ydelser">Kvalitetsrengøring</a></li>
+        <li><a href="#ydelser">Vinduespudsning</a></li>
+        <li><a href="#ydelser">Ejendomsservice</a></li>
+        <li><a href="#ydelser">Rengøring med robotter</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Firmaet</h4>
+      <ul>
+        <li><a href="#svane">Svanemærket rengøring</a></li>
+        <li><a href="#vaerdi">Miljø &amp; CSR</a></li>
+        <li><a href="#referencer">Referencer</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#kontakt">Søg job</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bot">
+    <span>LAUREN Erhvervsrengøring A/S · CVR 28505272 · A.P. Møllers Allé 55, 2791 Dragør</span>
+    <span>Tlf. 70 20 70 26 · info@lau-ren.dk</span>
+  </div>
+</footer>
+
+<script>
+  // Nav background on scroll
+  const hdr=document.getElementById('hdr');
+  const onScroll=()=>hdr.classList.toggle('scrolled',window.scrollY>40);
+  onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+  // Reveal on scroll
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+
+  // Mobile menu (simple anchor jump — links exist in footer/sections)
+  document.getElementById('burger').addEventListener('click',()=>{
+    document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
